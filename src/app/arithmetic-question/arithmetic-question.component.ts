@@ -8,18 +8,17 @@ import { UserService } from '../services/user.service';
 import { NgIf } from '@angular/common';
 import { RouterModule } from '@angular/router';
 @Component({
-  selector: 'app-arithmetic-question',
-  standalone: true,
-  imports: [
-    RouterModule,
-    NgIf,
-    MatButtonModule,
-    MatInputModule,
-    MatFormFieldModule,
-    FormsModule,
-  ],
-  templateUrl: './arithmetic-question.component.html',
-  styleUrl: './arithmetic-question.component.css',
+    selector: 'app-arithmetic-question',
+    imports: [
+        RouterModule,
+        NgIf,
+        MatButtonModule,
+        MatInputModule,
+        MatFormFieldModule,
+        FormsModule,
+    ],
+    templateUrl: './arithmetic-question.component.html',
+    styleUrl: './arithmetic-question.component.css'
 })
 /**
  * Represents a component for arithmetic questions.

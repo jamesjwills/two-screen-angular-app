@@ -6,11 +6,10 @@ import { RouterModule } from '@angular/router';
 import { NgIf, isPlatformBrowser } from '@angular/common';
 
 @Component({
-  selector: 'app-cat-image',
-  standalone: true,
-  imports: [RouterModule, NgIf],
-  templateUrl: './cat-image.component.html',
-  styleUrl: './cat-image.component.css',
+    selector: 'app-cat-image',
+    imports: [RouterModule, NgIf],
+    templateUrl: './cat-image.component.html',
+    styleUrl: './cat-image.component.css'
 })
 /**
  * Represents the CatImageComponent class.
