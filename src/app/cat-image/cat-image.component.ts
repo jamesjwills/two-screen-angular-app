@@ -3,11 +3,11 @@ import { UserService } from '../services/user.service';
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
-import { NgIf, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
     selector: 'app-cat-image',
-    imports: [RouterModule, NgIf],
+    imports: [RouterModule],
     templateUrl: './cat-image.component.html',
     styleUrl: './cat-image.component.css'
 })

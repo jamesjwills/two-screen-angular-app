@@ -5,13 +5,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../services/user.service';
-import { NgIf } from '@angular/common';
 import { RouterModule } from '@angular/router';
 @Component({
     selector: 'app-arithmetic-question',
     imports: [
         RouterModule,
-        NgIf,
         MatButtonModule,
         MatInputModule,
         MatFormFieldModule,

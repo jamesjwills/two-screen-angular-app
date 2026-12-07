@@ -21,9 +21,12 @@
 
 <!-- Display the button only when the answer is correct and the form is submitted -->
 <section class="answer__response">
-  <p class="answer__reponse--correct" *ngIf="getIsCorrect()">{{ messageWhenCorrect }}</p>
-  <p class="answer__reponse--incorrect" *ngIf="!getIsCorrect() && isSubmitted">{{ messageWhenIncorrect }}</p>
-  <button class="answer__response--reward-button" *ngIf="getIsCorrect()" mat-flat-button color="primary"
-    routerLink="/cat-image">Claim Reward
-  </button>
+  @if (getIsCorrect()) {
+    <p class="answer__reponse--correct">{{ messageWhenCorrect }}</p>
+    <button class="answer__response--reward-button" mat-flat-button color="primary"
+      routerLink="/cat-image">Claim Reward
+    </button>
+  } @else if (isSubmitted) {
+    <p class="answer__reponse--incorrect">{{ messageWhenIncorrect }}</p>
+  }
 </section>
