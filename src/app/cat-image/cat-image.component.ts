@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from '../services/user.service';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
@@ -8,6 +8,7 @@ import { isPlatformBrowser } from '@angular/common';
     selector: 'app-cat-image',
     imports: [RouterModule],
     templateUrl: './cat-image.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './cat-image.component.css'
 })
 /**

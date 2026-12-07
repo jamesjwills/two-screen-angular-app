@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { OnInit } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
@@ -16,6 +16,7 @@ import { RouterModule } from '@angular/router';
         FormsModule,
     ],
     templateUrl: './arithmetic-question.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './arithmetic-question.component.css'
 })
 /**
