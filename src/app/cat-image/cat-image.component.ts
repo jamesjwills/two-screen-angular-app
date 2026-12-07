@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from '../services/user.service';
-import { HttpClient } from '@angular/common/http';
+import { CatService } from '../services/cat.service';
 import { RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -26,29 +26,28 @@ export class CatImageComponent implements OnInit {
   readonly image_url = signal('');
 
   /**
-   * Fetches a cat image via our own server's /api/cat route,
-   * which holds the API key. Updates `image_url` with the result.
+   * Fetches a cat image through CatService and updates `image_url`.
    */
   fetchCatImage() {
-    this.httpClient.get<{ url: string }>('/api/cat').subscribe({
-      next: (data) => {
-        this.image_url.set(data.url);
+    this.catService.getRandomCat().subscribe({
+      next: (url) => {
+        this.image_url.set(url);
       },
       error: (err) => {
         console.error('Error fetching cat image:', err);
         this.image_url.set('');
       }
-    });    
+    });
   }
 
   /**
    * Creates an instance of CatImageComponent.
    * @param userService - The user service for managing user data.
-   * @param httpClient - The HTTP client for making API requests.
+   * @param catService - The service that fetches cat images.
    */
   constructor(
     private userService: UserService,
-    private httpClient: HttpClient,
+    private catService: CatService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
     this.isCorrect = this.userService.isCorrect;
