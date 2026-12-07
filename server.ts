@@ -17,8 +17,23 @@ export function app(): express.Express {
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
 
-  // Example Express Rest API endpoints
-  // server.get('/api/**', (req, res) => { });
+  // Proxies TheCatAPI so the API key stays on the server and never reaches the browser.
+  server.get('/api/cat', async (_req, res) => {
+    try {
+      const apiKey = process.env['CAT_API_KEY'];
+      const upstream = await fetch('https://api.thecatapi.com/v1/images/search', {
+        headers: apiKey ? { 'x-api-key': apiKey } : {},
+      });
+      if (!upstream.ok) {
+        res.status(502).json({ error: `Cat API responded ${upstream.status}` });
+        return;
+      }
+      const [cat] = await upstream.json();
+      res.json({ url: cat.url });
+    } catch {
+      res.status(502).json({ error: 'Cat API unreachable' });
+    }
+  });
   // Serve static files from /browser
   server.get('*.*', express.static(browserDistFolder, {
     maxAge: '1y'

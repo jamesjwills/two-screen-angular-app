@@ -44,6 +44,10 @@ export class ArithmeticQuestionComponent implements OnInit {
     this.numberIncorrectAnswers = 0;
   }
 
+  onUserAnswerChange(userAnswer: number | null): void {
+    this.userAnswer = userAnswer ?? NaN;
+  }
+
   /**
    * Generates a random integer between 1 and 10.
    * @returns A random integer.

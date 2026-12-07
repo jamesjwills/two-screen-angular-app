@@ -7,6 +7,6 @@
 </section>
 
 <figure class="rewards__image">
-  <img [src]="image_url" alt="Cat Image">
+  <img *ngIf="image_url" [src]="image_url" alt="Cat Image">
   <a routerLink="/">Try another Question</a>
 </figure>

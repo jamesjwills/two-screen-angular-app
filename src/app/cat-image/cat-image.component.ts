@@ -1,14 +1,14 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { UserService } from '../services/user.service';
 import { Subscription } from 'rxjs';
-import { HttpClientModule } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
-import { NgIf } from '@angular/common';
+import { NgIf, isPlatformBrowser } from '@angular/common';
+
 @Component({
   selector: 'app-cat-image',
   standalone: true,
-  imports: [HttpClientModule, RouterModule, NgIf],
+  imports: [RouterModule, NgIf],
   templateUrl: './cat-image.component.html',
   styleUrl: './cat-image.component.css',
 })
@@ -16,26 +16,24 @@ import { NgIf } from '@angular/common';
  * Represents the CatImageComponent class.
  * This component is responsible for displaying a cat image and managing user interactions.
  */
-export class CatImageComponent implements OnInit {
+export class CatImageComponent implements OnInit, OnDestroy {
   title: string = `Here's a cat!`;
   isCorrect: boolean = false;
   answer: number = 0;
   userAnswer: number = NaN;
   private subscription: Subscription = new Subscription();
 
-  api_key: string = `live_oV30uAAhIprX4Lkg1LSUl5DWEMm4F7J1YKoxRasDEXZmPtrhVzliPFQIqJsFd5Iu`;
-  base_url: string = `https://api.thecatapi.com/v1/images/search`;
-  image_url = `${this.base_url}?api_key=${this.api_key}`;
+  image_url: string = '';
 
   /**
-   * Fetches a cat image from the API.
-   * Updates the `image_url` property with the fetched image URL.
+   * Fetches a cat image via our own server's /api/cat route,
+   * which holds the API key. Updates `image_url` with the result.
    */
   fetchCatImage() {
     this.httpClient
-      .get<any>(this.image_url, { responseType: 'json' })
+      .get<{ url: string }>('/api/cat')
       .subscribe((response) => {
-        this.image_url = response[0].url;
+        this.image_url = response.url;
       });
   }
 
@@ -46,7 +44,8 @@ export class CatImageComponent implements OnInit {
    */
   constructor(
     private userService: UserService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: object
   ) {}
 
   /**
@@ -55,22 +54,30 @@ export class CatImageComponent implements OnInit {
    */
   ngOnInit(): void {
     // Subscribe to the isCorrect$ observable to get the latest value of isCorrect
-    this.subscription = this.userService.isCorrect$.subscribe((value) => {
-      this.isCorrect = value;
-    });
+    this.subscription.add(
+      this.userService.isCorrect$.subscribe((value) => {
+        this.isCorrect = value;
+      })
+    );
 
     // Subscribe to the answer$ observable to get the latest value of answer
-    this.subscription = this.userService.answer$.subscribe((value) => {
-      this.answer = value;
-    });
+    this.subscription.add(
+      this.userService.answer$.subscribe((value) => {
+        this.answer = value;
+      })
+    );
 
     // Subscribe to the userAnswer$ observable to get the latest value of userAnswer
-    this.subscription = this.userService.userAnswer$.subscribe((value) => {
-      this.userAnswer = value;
-    });
+    this.subscription.add(
+      this.userService.userAnswer$.subscribe((value) => {
+        this.userAnswer = value;
+      })
+    );
 
-    // Fetch a cat image
-    this.fetchCatImage();
+    // Browser only: during SSR/prerender there is no /api/cat to call.
+    if (isPlatformBrowser(this.platformId)) {
+      this.fetchCatImage();
+    }
   }
 
   /**

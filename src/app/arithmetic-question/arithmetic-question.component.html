@@ -10,7 +10,8 @@
 
 <form class="answer__form" (ngSubmit)="onSubmit(userAnswer, answerForm)" #answerForm="ngForm">
   <mat-form-field>
-    <input matInput type="number" placeholder="Answer" [(ngModel)]="userAnswer" name="userAnswer" required>
+    <input matInput type="number" placeholder="Answer" [ngModel]="userAnswer"
+      (ngModelChange)="onUserAnswerChange($event)" name="userAnswer" required>
   </mat-form-field>
 
   <button mat-flat-button color="primary" type="submit" [disabled]="!userAnswer"
