@@ -1,56 +1,55 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 /**
  * Service responsible for managing user-related data and behavior.
+ * State is held in signals so templates that read it re-render
+ * automatically under zoneless change detection.
  */
 export class UserService {
-  private _isCorrect = new BehaviorSubject<boolean>(false);
-  private _answer = new BehaviorSubject<number>(0);
-  private _userAnswer = new BehaviorSubject<number>(NaN);
-
-  constructor() {}
+  private _isCorrect = signal(false);
+  private _answer = signal(0);
+  private _userAnswer = signal(NaN);
 
   /**
-   * Observable that emits whether the user's answer is correct or not.
+   * Whether the user's answer is correct.
    */
-  isCorrect$ = this._isCorrect.asObservable();
+  readonly isCorrect = this._isCorrect.asReadonly();
 
   /**
-   * Observable that emits the correct answer.
+   * The correct answer.
    */
-  answer$ = this._answer.asObservable();
+  readonly answer = this._answer.asReadonly();
 
   /**
-   * Observable that emits the user's answer.
+   * The user's answer.
    */
-  userAnswer$ = this._userAnswer.asObservable();
+  readonly userAnswer = this._userAnswer.asReadonly();
 
   /**
-   * Sets the value of `isCorrect` property.
+   * Sets the value of `isCorrect`.
    * @param value - The new value for `isCorrect`.
    */
   setIsCorrect(value: boolean) {
-    this._isCorrect.next(value);
+    this._isCorrect.set(value);
   }
 
   /**
-   * Sets the value of `answer` property.
+   * Sets the value of `answer`.
    * @param value - The new value for `answer`.
    */
   setAnswer(value: number) {
-    this._answer.next(value);
+    this._answer.set(value);
   }
 
   /**
-   * Sets the value of `userAnswer` property.
+   * Sets the value of `userAnswer`.
    * @param value - The new value for `userAnswer`.
    */
   setUserAnswer(value: number) {
-    this._userAnswer.next(value);
+    this._userAnswer.set(value);
   }
 
   /**
@@ -58,6 +57,6 @@ export class UserService {
    * @returns The current value of `isCorrect`.
    */
   getIsCorrect(): boolean {
-    return this._isCorrect.value;
+    return this._isCorrect();
   }
 }
