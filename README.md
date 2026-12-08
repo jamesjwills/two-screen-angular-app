@@ -1,6 +1,6 @@
 # TwoScreenAngularApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.5.
+This project is built with [Angular](https://angular.dev) 22.
 
 ## Description
 
@@ -19,8 +19,12 @@ This is a two-screen Angular app that demonstrates a simple navigation flow betw
 
 ## Usage
 
-1. Start the development server: `ng serve`
-2. Open your browser and navigate to `http://localhost:4200`
+1. Build the app and start the server: `./start-server.sh`
+2. Open your browser and navigate to `http://localhost:4000`
+
+For development with live reload, keep that server running (it serves the cat images), run `npm start` in a second terminal and navigate to `http://localhost:4200`.
+
+To use your own [TheCatAPI](https://thecatapi.com) key, set the `CAT_API_KEY` environment variable before starting the server.
 
 ## Contributing
 

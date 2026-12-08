@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'two-screen-angular-app' title`, () => {
+  it(`should have the 'Test Your Addition' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('two-screen-angular-app');
+    expect(app.title).toEqual('Test Your Addition');
   });
 
-  it('should render title', () => {
+  it('should render a router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, two-screen-angular-app');
+    expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 });
