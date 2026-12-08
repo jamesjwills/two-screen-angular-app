@@ -24,7 +24,7 @@ import { RouterModule } from '@angular/router';
  */
 export class ArithmeticQuestionComponent implements OnInit {
   title: string = `Test Your Addition!`;
-  numberIncorrectAnswers: number = 0;
+  readonly numberIncorrectAnswers;
   answer: number = 0;
   question: string = ``;
   isSubmitted: boolean = false;
@@ -32,14 +32,15 @@ export class ArithmeticQuestionComponent implements OnInit {
   messageWhenCorrect: string = `Well done! You got it right! Click the button to see your reward!`;
   messageWhenIncorrect: string = `boooooooo you're wrong. Try again!`;
 
-  constructor(private userService: UserService) {}
+  constructor(private userService: UserService) {
+    this.numberIncorrectAnswers = this.userService.incorrectAnswers;
+  }
 
   ngOnInit(): void {
     this.generateRandomQuestion();
     this.isSubmitted = false;
     this.userAnswer = NaN;
     this.userService.setIsCorrect(false);
-    this.numberIncorrectAnswers = 0;
   }
 
   onUserAnswerChange(userAnswer: number | null): void {
@@ -93,7 +94,7 @@ export class ArithmeticQuestionComponent implements OnInit {
       this.userService.setIsCorrect(false);
       this.generateRandomQuestion();
       answerForm.resetForm();
-      this.numberIncorrectAnswers++;
+      this.userService.recordIncorrectAnswer();
     }
     this.isSubmitted = true;
   }

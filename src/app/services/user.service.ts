@@ -28,6 +28,9 @@ export class UserService {
    */
   readonly userAnswer = this._userAnswer.asReadonly();
 
+  private _incorrectAnswers = signal(0);
+  readonly incorrectAnswers = this._incorrectAnswers.asReadonly();
+
   /**
    * Sets the value of `isCorrect`.
    * @param value - The new value for `isCorrect`.
@@ -58,5 +61,12 @@ export class UserService {
    */
   getIsCorrect(): boolean {
     return this._isCorrect();
+  }
+
+  /**
+   * Adds one to `incorrectAnswers`.
+   */
+  recordIncorrectAnswer() {
+    this._incorrectAnswers.update((count) => count + 1);
   }
 }
