@@ -30,7 +30,7 @@ export class ArithmeticQuestionComponent implements OnInit {
   isSubmitted: boolean = false;
   userAnswer: number = NaN;
   messageWhenCorrect: string = `Well done! You got it right! Click the button to see your reward!`;
-  messageWhenIncorrect: string = `boooooooo you're wrong. Try again!`;
+  previousAnswer: number = 0;
 
   constructor(private userService: UserService) {
     this.numberIncorrectAnswers = this.userService.incorrectAnswers;
@@ -92,6 +92,8 @@ export class ArithmeticQuestionComponent implements OnInit {
       answerForm.form.controls['userAnswer'].disable();
     } else {
       this.userService.setIsCorrect(false);
+      // Save before the new question overwrites `answer`
+      this.previousAnswer = this.answer;
       this.generateRandomQuestion();
       answerForm.resetForm();
       this.userService.recordIncorrectAnswer();

@@ -27,6 +27,6 @@
       routerLink="/cat-image">Claim Reward
     </button>
   } @else if (isSubmitted) {
-    <p class="answer__reponse--incorrect">{{ messageWhenIncorrect }}</p>
+    <p class="answer__reponse--incorrect">Boo, you're wrong! The correct answer is {{ previousAnswer }}. Try again!</p>
   }
 </section>
