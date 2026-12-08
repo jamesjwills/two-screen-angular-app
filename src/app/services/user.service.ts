@@ -40,19 +40,13 @@ export class UserService {
   }
 
   /**
-   * Sets the value of `answer`.
-   * @param value - The new value for `answer`.
+   * Records a correct answer, which unlocks the reward screen.
+   * @param answer - The number the user entered, which is also the right answer.
    */
-  setAnswer(value: number) {
-    this._answer.set(value);
-  }
-
-  /**
-   * Sets the value of `userAnswer`.
-   * @param value - The new value for `userAnswer`.
-   */
-  setUserAnswer(value: number) {
-    this._userAnswer.set(value);
+  recordCorrectAnswer(answer: number) {
+    this._isCorrect.set(true);
+    this._answer.set(answer);
+    this._userAnswer.set(answer);
   }
 
   /**

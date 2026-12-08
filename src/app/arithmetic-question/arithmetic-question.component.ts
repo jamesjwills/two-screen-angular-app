@@ -47,17 +47,10 @@ export class ArithmeticQuestionComponent implements OnInit {
     this.userAnswer = userAnswer ?? NaN;
   }
 
-  /**
-   * Generates a random integer between 1 and 10.
-   * @returns A random integer.
-   */
   getRandomInt() {
     return Math.floor(Math.random() * 10 + 1);
   }
 
-  /**
-   * Generates a random arithmetic question.
-   */
   generateRandomQuestion() {
     const firstNumber = this.getRandomInt();
     const secondNumber = this.getRandomInt();
@@ -67,11 +60,6 @@ export class ArithmeticQuestionComponent implements OnInit {
     this.question = question;
   }
 
-  /**
-   * Checks if the user's answer is correct.
-   * @param userAnswer - The user's answer.
-   * @returns True if the answer is correct, false otherwise.
-   */
   isAnswerCorrect(userAnswer: number): boolean {
     return userAnswer === this.answer;
   }
@@ -85,9 +73,7 @@ export class ArithmeticQuestionComponent implements OnInit {
    */
   onSubmit(userAnswer: number, answerForm: any) {
     if (this.isAnswerCorrect(userAnswer)) {
-      this.userService.setIsCorrect(true);
-      this.userService.setAnswer(this.answer);
-      this.userService.setUserAnswer(userAnswer);
+      this.userService.recordCorrectAnswer(userAnswer);
       answerForm.resetForm();
       answerForm.form.controls['userAnswer'].disable();
     } else {
